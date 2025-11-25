@@ -1,0 +1,168 @@
+/* General page style */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fafafa;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header */
+header {
+  background-color: #0047ab;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2em;
+}
+
+header p {
+  margin: 5px 0 0 0;
+  font-size: 1.1em;
+}
+
+/* Navigation bar */
+nav {
+  background-color: #003080;
+  text-align: center;
+  padding: 10px 0;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Filter section */
+.forum-filter {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 10px;
+}
+
+.forum-filter select {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* Forum input area */
+.forum-box {
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+  padding: 10px;
+}
+
+/* Textarea for questions */
+.forum-box textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  font-size: 16px;
+}
+
+/* Category select in forum */
+.forum-box select {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* Submit button */
+.forum-box button {
+  padding: 10px 15px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+  background-color: #0047ab;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.forum-box button:hover {
+  background-color: #003080;
+}
+
+/* Question card */
+.forum-box > div {
+  background: #f0f8ff;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Category label in question card */
+.forum-box > div small:first-child {
+  color: #0047ab;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Question text */
+.forum-box > div p {
+  font-weight: bold;
+  font-size: 18px;
+  margin: 0 0 10px 0;
+}
+
+/* Timestamp */
+.forum-box > div small {
+  color: #555;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Reply section */
+.forum-box > div div {
+  margin-top: 10px;
+}
+
+/* Individual reply */
+.forum-box > div div div {
+  background: #d0e6f7;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* Reply input */
+.forum-box > div input[type="text"] {
+  width: 75%;
+  padding: 8px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Reply button */
+.forum-box > div button {
+  padding: 8px 12px;
+  margin-left: 5px;
+  border-radius: 6px;
+  border: none;
+  background-color: #0047ab;
+  color: white;
+  cursor: pointer;
+}
+
+.forum-box > div button:hover {
+  background-color: #003080;
+}

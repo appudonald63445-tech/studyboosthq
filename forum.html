@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Forum | StudyBoostHQ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Student Forum</h1>
+    <p>Ask questions, get answers, help others succeed</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="notes.html">Notes</a>
+    <a href="forum.html">Forum</a>
+    <a href="index.html">Motivation</a>
+    <a href="index.html">Scholarships</a>
+    <span style="float:right; color:white; margin-right:15px;" id="welcomeUser"></span>
+  </nav>
+
+  <!-- Category filter -->
+  <section class="forum-filter">
+    <label for="filter-category">Filter by Category: </label>
+    <select id="filter-category">
+      <option value="All">All</option>
+      <option value="General">General</option>
+      <option value="Math">Math</option>
+      <option value="History">History</option>
+      <option value="Biology">Biology</option>
+      <option value="English">English</option>
+      <option value="Chemistry">Chemistry</option>
+    </select>
+  </section>
+
+  <!-- Forum input area -->
+  <section class="forum-box">
+    <h2>Ask a Question</h2>
+
+    <label for="category">Select Category: </label>
+    <select id="category">
+      <option value="General">General</option>
+      <option value="Math">Math</option>
+      <option value="History">History</option>
+      <option value="Biology">Biology</option>
+      <option value="English">English</option>
+      <option value="Chemistry">Chemistry</option>
+    </select>
+    <br><br>
+
+    <textarea placeholder="Type your question here..."></textarea>
+    <button>Submit</button>
+  </section>
+
+<script>
+const username = localStorage.getItem("username");
+if(!username) window.location.href = "login.html"; // redirect if not logged in
+document.getElementById("welcomeUser").textContent = `Hi, ${username}`;
+
+const submitBtn = document.querySelector(".forum-box button");
+const textarea = document.querySelector(".forum-box textarea");
+const forumBox = document.querySelector(".forum-box");
+const categorySelect = document.getElementById("category");
+const filterSelect = document.getElementById("filter-category");
+
+// Load saved questions
+let savedQuestions = JSON.parse(localStorage.getItem("questions")) || [];
+savedQuestions.forEach(q => addQuestionToPage(q.text, q.time, q.replies || [], q.category || "General", q.user || "Anonymous"));
+
+// Submit new question
+submitBtn.addEventListener("click", () => {
+  const question = textarea.value.trim();
+  const category = categorySelect.value;
+
+  if(question === "") {
+    alert("Please type a question first!");
+    return;
+  }
+
+  const timestamp = new Date().toLocaleString();
+  const newQuestion = { text: question, time: timestamp, category: category, user: username, replies: [] };
+  savedQuestions.push(newQuestion);
+  localStorage.setItem("questions", JSON.stringify(savedQuestions));
+
+  addQuestionToPage(question, timestamp, [], category, username);
+  textarea.value = "";
+});
+
+// Add question to page
+function addQuestionToPage(question, time, replies, category="General", user="Anonymous") {
+  const newPost = document.createElement("div");
+  newPost.style.background = "#f0f8ff";
+  newPost.style.padding = "15px";
+  newPost.style.margin = "10px auto";
+  newPost.style.width = "100%";
+  newPost.style.borderRadius = "8px";
+  newPost.style.boxShadow = "0 2px 5px rgba(0,0,0,0.2)";
+
+  const qCategory = document.createElement("small");
+  qCategory.textContent = `Category: ${category}`;
+  qCategory.style.fontWeight = "bold";
+  qCategory.style.color = "#0047ab";
+  qCategory.style.display = "block";
+  qCategory.style.marginBottom = "5px";
+
+  const qUser = document.createElement("small");
+  qUser.textContent = `Posted by: ${user}`;
+  qUser.style.display = "block";
+  qUser.style.marginBottom = "5px";
+  qUser.style.color = "#333";
+
+  const qText = document.createElement("p");
+  qText.textContent = question;
+  qText.style.fontWeight = "bold";
+
+  const qTime = document.createElement("small");
+  qTime.textContent = `Posted on: ${time}`;
+  qTime.style.color = "#555";
+
+  const replySection = document.createElement("div");
+  replySection.style.marginTop = "10px";
+
+  replies.forEach(r => {
+    const replyDiv = document.createElement("div");
+    replyDiv.textContent = `${r.user}: ${r.text}`;
+    replyDiv.style.background = "#d0e6f7";
+    replyDiv.style.padding = "8px";
+    replyDiv.style.marginTop = "5px";
+    replyDiv.style.borderRadius = "5px";
+    replySection.appendChild(replyDiv);
+  });
+
+  const replyInput = document.createElement("input");
+  replyInput.type = "text";
+  replyInput.placeholder = "Type a reply...";
+  replyInput.style.width = "80%";
+  replyInput.style.marginTop = "10px";
+  replyInput.style.padding = "6px";
+
+  const replyBtn = document.createElement("button");
+  replyBtn.textContent = "Reply";
+  replyBtn.style.marginLeft = "5px";
+  replyBtn.style.padding = "6px";
+
+  replyBtn.addEventListener("click", () => {
+    const replyText = replyInput.value.trim();
+    if(replyText === "") return;
+
+    const replyDiv = document.createElement("div");
+    replyDiv.textContent = `${username}: ${replyText}`;
+    replyDiv.style.background = "#d0e6f7";
+    replyDiv.style.padding = "8px";
+    replyDiv.style.marginTop = "5px";
+    replyDiv.style.borderRadius = "5px";
+    replySection.appendChild(replyDiv);
+
+    const questionIndex = savedQuestions.findIndex(q => q.text === question && q.time === time);
+    if(questionIndex > -1) {
+      savedQuestions[questionIndex].replies.push({ user: username, text: replyText });
+      localStorage.setItem("questions", JSON.stringify(savedQuestions));
+    }
+
+    replyInput.value = "";
+  });
+
+  newPost.appendChild(qCategory);
+  newPost.appendChild(qUser);
+  newPost.appendChild(qText);
+  newPost.appendChild(qTime);
+  newPost.appendChild(replySection);
+  newPost.appendChild(replyInput);
+  newPost.appendChild(replyBtn);
+
+  forumBox.appendChild(newPost);
+}
+
+// Filter questions by category
+filterSelect.addEventListener("change", () => {
+  const selected = filterSelect.value;
+  forumBox.querySelectorAll("div").forEach(div => div.remove());
+  savedQuestions.forEach(q => {
+    if(selected === "All" || q.category === selected) {
+      addQuestionToPage(q.text, q.time, q.replies || [], q.category, q.user);
+    }
+  });
+});
+</script>
+
+</body>
+</html>

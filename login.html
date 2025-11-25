@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | StudyBoostHQ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>StudyBoostHQ</h1>
+    <p>Login to access the student forum</p>
+  </header>
+
+  <section class="login-box">
+    <label for="username">Enter your username:</label>
+    <input type="text" id="username" placeholder="Your name...">
+    <button id="loginBtn">Login</button>
+  </section>
+
+<script>
+const loginBtn = document.getElementById("loginBtn");
+loginBtn.addEventListener("click", () => {
+  const username = document.getElementById("username").value.trim();
+  if(username === "") {
+    alert("Please enter a username!");
+    return;
+  }
+  localStorage.setItem("username", username);
+  window.location.href = "forum.html";
+});
+</script>
+</body>
+</html>
